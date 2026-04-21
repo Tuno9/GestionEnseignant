@@ -1,17 +1,18 @@
 console.log(__dirname);  // Affiche le chemin actuel
 const pool = require("../db");
 console.log(pool);  // Vérifie si l'import fonctionne
-//const pool = require("../../db");
-//const pool = require("../db");
 
 // API normale
 exports.getBilan = async (req, res) => {
   const result = await pool.query(`
     SELECT 
-      SUM(prestation) AS total,
-      MIN(prestation) AS min,
-      MAX(prestation) AS max
+      SUM(taux_horaire * nombre_heures) AS total,
+      MIN(taux_horaire * nombre_heures) AS min,
+      MAX(taux_horaire * nombre_heures) AS max,
+      AVG(taux_horaire * nombre_heures) AS moyenne,
+      COUNT(*) AS nombre_enseignants
     FROM enseignant
+    WHERE taux_horaire IS NOT NULL AND nombre_heures IS NOT NULL
   `);
 
   res.json(result.rows[0]);
@@ -26,10 +27,14 @@ exports.streamBilan = (req, res) => {
   const sendData = async () => {
     const result = await pool.query(`
       SELECT 
-        SUM(prestation) AS total,
-        MIN(prestation) AS min,
-        MAX(prestation) AS max
+        SUM(taux_horaire * nombre_heures) AS total,
+        MIN(taux_horaire * nombre_heures) AS min,
+        MAX(taux_horaire * nombre_heures) AS max,
+        AVG(taux_horaire * nombre_heures) AS moyenne,
+        COUNT(*) AS nombre_enseignants,
+        NOW() AS timestamp
       FROM enseignant
+      WHERE taux_horaire IS NOT NULL AND nombre_heures IS NOT NULL
     `);
 
     res.write(`data: ${JSON.stringify(result.rows[0])}\n\n`);
