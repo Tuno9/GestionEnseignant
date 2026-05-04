@@ -6,6 +6,7 @@ import EnseignantPage from "./Pages/EnseignantPage";
 import FormulairePage from "./Pages/FormulairePage";
 import HomePage from "./Pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import BilanPage from "./Pages/BilanPage";
 
 // Placeholders simplifiés pour le test
 const AjoutPage = () => <div className="page-container"><h2>Ajouter un enseignant</h2><p>En développement</p></div>;
@@ -56,6 +57,7 @@ function App() {
                 <Route path="/modification" element={<ModificationPage />} />
                 <Route path="/suppression" element={<SuppressionPage />} />
                 <Route path="/formulaire" element={<FormulairePage />} />
+                <Route path="/bilan" element={<BilanPage />} />
                 <Route path="*" element={<Navigate to="/accueil" replace />} />
               </>
             ) : (

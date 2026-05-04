@@ -16,7 +16,7 @@
 
 .bilan-title {
   font-size: 28px;
-  color: #00838f;
+  color: #1a1a1a; /* Noir plus visible */
   display: flex;
   align-items: center;
   gap: 12px;
@@ -24,7 +24,7 @@
 }
 
 .title-icon {
-  color: #00acc1;
+  color: #00acc1; /* Cyan gardé pour l'icône */
 }
 
 .connection-status {
@@ -69,7 +69,8 @@
 
 .status-text {
   font-size: 14px;
-  color: #546e7a;
+  color: #2c3e50; /* Plus foncé que avant (#546e7a) */
+  font-weight: 500; /* Un peu plus de poids */
 }
 
 /* Stats Cards */
@@ -107,33 +108,35 @@
 
 .stat-label {
   font-size: 13px;
-  color: #78909c;
+  color: #2c3e50; /* Changé de #78909c à plus foncé */
   margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  font-weight: 600; /* Plus gras pour meilleure lisibilité */
 }
 
 .stat-value {
-  font-size: 24px;
+  font-size: 28px; /* Augmenté de 24px à 28px */
   font-weight: bold;
-  color: #37474f;
+  color: #1a1a1a; /* Noir au lieu de #37474f */
   margin: 0;
 }
 
 .stat-card-total .stat-value {
-  color: #00acc1;
+  color: #00838f; /* Cyan foncé gardé mais plus visible */
+  font-size: 32px; /* Plus grand pour les valeurs importantes */
 }
 
 .stat-card-min .stat-value {
-  color: #00838f;
+  color: #00695c; /* Vert-cyan plus foncé */
 }
 
 .stat-card-max .stat-value {
-  color: #4dd0e1;
+  color: #00838f; /* Cyan plus visible */
 }
 
 .stat-card-moyenne .stat-value {
-  color: #006064;
+  color: #004d40; /* Très foncé pour meilleur contraste */
 }
 
 /* Info Section */
@@ -163,23 +166,25 @@
 
 .info-label {
   font-size: 13px;
-  color: #006064;
+  color: #004d40; /* Plus foncé que #006064 */
   margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  font-weight: 600;
 }
 
 .info-value {
   font-size: 28px;
   font-weight: bold;
-  color: #00838f;
+  color: #1a1a1a; /* Noir au lieu de #00838f */
   margin: 0;
 }
 
 .info-date {
   font-size: 12px;
-  color: #4db6ac;
+  color: #004d40; /* Plus foncé pour meilleure lisibilité */
   margin: 5px 0 0 0;
+  font-weight: 500;
 }
 
 /* Warning Banner */
@@ -187,7 +192,7 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background: #ff9800;
+  background: linear-gradient(135deg, #f57c00, #ff9800);
   color: white;
   padding: 12px 20px;
   border-radius: 12px;
@@ -197,6 +202,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   z-index: 1000;
   animation: slideIn 0.3s ease-out;
+  font-weight: 500;
 }
 
 @keyframes slideIn {
@@ -225,7 +231,11 @@
   }
   
   .stat-value {
-    font-size: 20px;
+    font-size: 24px;
+  }
+  
+  .stat-card-total .stat-value {
+    font-size: 28px;
   }
   
   .info-section {
@@ -250,4 +260,5 @@
   .stat-icon {
     font-size: 32px;
   }
+  
 }

@@ -10,7 +10,7 @@ export default function BilanChart({ bilan }) {
   ];
 
   const formatValue = (value) => {
-    return new Intl.NumberFormat('fr-FR').format(value) + ' FCFA';
+    return new Intl.NumberFormat('fr-FR').format(value) + ' Ar';
   };
 
   const CustomTooltip = ({ active, payload }) => {
@@ -27,7 +27,7 @@ export default function BilanChart({ bilan }) {
 
   return (
     <div className="chart-container">
-      <h3 className="chart-title">📊 Aperçu graphique des prestations</h3>
+      <h3 className="chart-title">Aperçu graphique des prestations</h3>
       <ResponsiveContainer width="100%" height={400}>
         <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
           <XAxis 

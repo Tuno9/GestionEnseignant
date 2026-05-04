@@ -61,8 +61,8 @@ export default function BilanPage() {
   }, []);
 
   const formatCurrency = (value) => {
-    if (!value && value !== 0) return "0 FCFA";
-    return new Intl.NumberFormat('fr-FR').format(value) + ' FCFA';
+    if (!value && value !== 0) return "0 Ar";
+    return new Intl.NumberFormat('fr-FR').format(value) + ' Ar';
   };
 
   const formatNumber = (value) => {
@@ -89,7 +89,12 @@ export default function BilanPage() {
 
       <div className="stats-cards">
         <div className="stat-card stat-card-total">
-          <div className="stat-icon">💰</div>
+          <div className="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2V4M12 20V22M4 12H2M6.31412 6.31412L4.8999 4.8999M17.6859 6.31412L19.1001 4.8999M6.31412 17.69L4.8999 19.1042M17.6859 17.69L19.1001 19.1042M22 12H20M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+          </div>
           <div className="stat-content">
             <p className="stat-label">Total des prestations</p>
             <p className="stat-value">{formatCurrency(bilan.total)}</p>
@@ -97,7 +102,12 @@ export default function BilanPage() {
         </div>
 
         <div className="stat-card stat-card-min">
-          <div className="stat-icon">📉</div>
+          <div className="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 19V5M12 19L8 15M12 19L16 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M4 21H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          </div>
           <div className="stat-content">
             <p className="stat-label">Prestation minimum</p>
             <p className="stat-value">{formatCurrency(bilan.min)}</p>
@@ -105,7 +115,12 @@ export default function BilanPage() {
         </div>
 
         <div className="stat-card stat-card-max">
-          <div className="stat-icon">📈</div>
+          <div className="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M12 5L8 9M12 5L16 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M4 3H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          </div>
           <div className="stat-content">
             <p className="stat-label">Prestation maximum</p>
             <p className="stat-value">{formatCurrency(bilan.max)}</p>
@@ -113,7 +128,16 @@ export default function BilanPage() {
         </div>
 
         <div className="stat-card stat-card-moyenne">
-          <div className="stat-icon">⚖️</div>
+          <div className="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 3V21H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M7 15L11 9L15 13L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <circle cx="7" cy="15" r="1.5" fill="currentColor"/>
+              <circle cx="11" cy="9" r="1.5" fill="currentColor"/>
+              <circle cx="15" cy="13" r="1.5" fill="currentColor"/>
+              <circle cx="19" cy="7" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
           <div className="stat-content">
             <p className="stat-label">Moyenne des prestations</p>
             <p className="stat-value">{formatCurrency(bilan.moyenne)}</p>
@@ -123,7 +147,14 @@ export default function BilanPage() {
 
       <div className="info-section">
         <div className="info-card">
-          <div className="info-icon">👨‍🏫</div>
+          <div className="info-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M18 20C18 17.8 15.3 16 12 16C8.7 16 6 17.8 6 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M21 11.5C21 13.4 19.4 15 17.5 15C15.6 15 14 13.4 14 11.5C14 9.6 15.6 8 17.5 8C19.4 8 21 9.6 21 11.5Z" stroke="currentColor" strokeWidth="2"/>
+              <path d="M3 13.5C3 11.6 4.6 10 6.5 10C8.4 10 10 11.6 10 13.5C10 15.4 8.4 17 6.5 17C4.6 17 3 15.4 3 13.5Z" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+          </div>
           <div className="info-content">
             <p className="info-label">Nombre total d'enseignants</p>
             <p className="info-value">{formatNumber(bilan.nombre_enseignants)}</p>
@@ -131,7 +162,12 @@ export default function BilanPage() {
         </div>
 
         <div className="info-card">
-          <div className="info-icon">🕐</div>
+          <div className="info-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+              <path d="M12 6V12L16 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          </div>
           <div className="info-content">
             <p className="info-label">Dernière mise à jour</p>
             <p className="info-value">{lastUpdate.toLocaleTimeString('fr-FR')}</p>

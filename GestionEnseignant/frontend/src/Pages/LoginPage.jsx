@@ -75,7 +75,7 @@ export default function LoginPage({ onLogin }) {
               <input
                 type="text"
                 id="username"
-                placeholder="ex: admin, john_doe"
+                placeholder="Entrez votre nom utilisateur"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 disabled={isLoading}
@@ -98,13 +98,26 @@ export default function LoginPage({ onLogin }) {
                 onChange={(e) => setCode(e.target.value)}
                 disabled={isLoading}
               />
+              {/*
               <button
                 type="button"
                 className="toggle-password"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? "🙈" : "👁️"}
-              </button>
+                {showPassword ? (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 2L22 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M6.712 6.722C4.907 8.08 3.5 9.98 3 12C4.5 17 8 20 12 20C13.545 20 15.006 19.62 16.309 18.965M9.172 9.172C8.432 9.912 8 10.907 8 12C8 14.209 9.791 16 12 16C13.093 16 14.088 15.568 14.828 14.828" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M17.635 13.024C17.896 12.41 18.024 11.73 18 11C16.5 6 13 4 9 4C8.508 4 8.034 4.045 7.57 4.13" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M12 8C13.657 8 15 9.343 15 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                ) : (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                )}
+              </button>*/}
             </div>
           </div>
 
