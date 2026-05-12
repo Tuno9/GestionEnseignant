@@ -19,7 +19,7 @@ router.post('/', async (req, res) => {
     }
 
     const result = await pool.query(
-      `INSERT INTO enseignant (matricule, nom, taux_horaire, nombre_heure)
+      `INSERT INTO enseignant (matricule, nom, taux_horaire, nombre_heures)
        VALUES ($1, $2, $3, $4) RETURNING *`,
       [matricule, nom, taux_horaire, nombre_heure]
     );
@@ -48,9 +48,29 @@ router.post('/', async (req, res) => {
 });
 
 // Récupérer tous les enseignants
-router.get("/", async (req, res) => {
+/*router.get("/", async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM enseignant ORDER BY id ASC");
+    res.json(result.rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});*/
+
+router.get("/", async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT 
+        id,
+        matricule,
+        nom,
+        taux_horaire,
+        nombre_heures,
+        (taux_horaire * nombre_heures) AS prestation
+      FROM enseignant
+      ORDER BY id DESC
+    `);
+
     res.json(result.rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -60,11 +80,11 @@ router.get("/", async (req, res) => {
 // Mettre à jour les informations d'un enseignant
 router.put("/:id", async (req, res) => {
   const { id } = req.params;
-  const { matricule, nom, taux_horaire, nombre_heure } = req.body;
+  const { matricule, nom, taux_horaire, nombre_heures } = req.body;
   try {
     await pool.query(
-      "UPDATE enseignant SET matricule = $1, nom = $2, taux_horaire = $3, nombre_heure = $4 WHERE id = $5",
-      [matricule, nom, taux_horaire, nombre_heure, id]
+      "UPDATE enseignant SET matricule = $1, nom = $2, taux_horaire = $3, nombre_heures = $4 WHERE id = $5",
+      [matricule, nom, taux_horaire, nombre_heures, id]
     );
     res.json({ message: "Mis à jour avec succès" });
   } catch (err) {
